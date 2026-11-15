@@ -352,6 +352,7 @@ bool CommandWho::MatchUser(LocalUser* source, User* user, WhoData& data)
 	{
 		if (source_can_see_target && lu)
 		{
+			size_t seenports = 0;
 			irc::portparser portrange(data.matchtext, false);
 			while (long port = portrange.GetToken())
 			{
@@ -362,6 +363,9 @@ bool CommandWho::MatchUser(LocalUser* source, User* user, WhoData& data)
 					match = true;
 					break;
 				}
+
+				if (++seenports >= 10)
+					break; // Don't allow opers to filter by too many ports.
 			}
 		}
 	}
