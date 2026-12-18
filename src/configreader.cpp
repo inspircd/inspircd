@@ -788,7 +788,7 @@ void ConfigReaderThread::OnStop()
 		}
 
 		// The description of this server may have changed - update it for WHOIS etc.
-		ServerInstance->LocalServer->description = Config->ServerDesc;
+		ServerInstance->LocalServer->description = ServerInstance->Config->ServerDesc;
 		ServerInstance->Users.RehashServices();
 
 		try
