@@ -519,6 +519,8 @@ def cmd_contrib_upgrade(commands, args, start):
 
     if modules_upgraded:
         save_contrib_manifest(installed_modules)
+    else:
+        print("No modules to upgrade.")
 
 
 def cmd_extra(commands, args, start):
