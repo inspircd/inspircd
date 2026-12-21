@@ -59,7 +59,7 @@ parser = argparse.ArgumentParser(
 parser.add_argument("--binary-dir",  type=str, metavar="DIR", help="The directory to install binary files to")
 parser.add_argument("--config-dir",  type=str, metavar="DIR", help="The directory to read config files from")
 parser.add_argument("--data-dir",    type=str, metavar="DIR", help="The directory to read and write data files to")
-parser.add_argument("--doc-dir",     type=str, metavar="DIR", help="The directory to write documentation files to")
+parser.add_argument("--doc-dir",     type=str, metavar="DIR", help="The directory to install documentation files to")
 parser.add_argument("--example-dir", type=str, metavar="DIR", help="The directory to install example config files to")
 parser.add_argument("--log-dir",     type=str, metavar="DIR", help="The directory to write log files to")
 parser.add_argument("--manual-dir",  type=str, metavar="DIR", help="The directory to install manual files to")
