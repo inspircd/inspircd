@@ -28,7 +28,7 @@ I have tested this pull request on:
 ## Checks
 
 <!--
-All checks must be performed in order for your pull request to be merged.
+All of the following checks MUST be performed for your pull request to be merged. Please confirm that you have done so or delete them IF they say they can be deleted.
 -->
 
 I have ensured that:
