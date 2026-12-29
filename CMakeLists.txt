@@ -114,7 +114,7 @@ elseif(MSVC)
 		"/utf-8"  # Set the source and execution character sets to UTF-8 so {fmt} unicode support works.
 		"/wd4100" # Disable warning about unreferenced parameters in headers.
 		"/wd4244" # Disable warning about converting between integer types.
-		"/wd4267" # Disable warnign about converting between size_t and an integer type.
+		"/wd4267" # Disable warning about converting between size_t and an integer type.
 		"$<$<CONFIG:Debug>:/WX>"
 	)
 endif()
