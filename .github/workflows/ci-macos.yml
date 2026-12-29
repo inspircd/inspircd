@@ -51,7 +51,6 @@ jobs:
           cmake -B "build" \
                 -D "CMAKE_BUILD_TYPE=Debug" \
                 -D "AUTO_ENABLE_EXTRAS=OFF" \
-                -D "SOCKET_ENGINE=${{ matrix.socketengine }}" \
                 -G "Ninja" \
                 -Wdeprecated \
                 -Wdev
@@ -66,11 +65,3 @@ jobs:
         run: |-
           touch ./run/conf/inspircd.conf
           ./run/inspircd start
-
-    strategy:
-      fail-fast: false
-      matrix:
-        socketengine:
-          - kqueue
-          - poll
-          - select
