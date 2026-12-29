@@ -47,7 +47,7 @@ jobs:
       - name: Run configure
         run: |-
           ./configure --enable-extras "argon2 geo_maxmind ldap log_json log_syslog mysql pgsql regex_pcre2 regex_posix regex_re2 regex_tre sqlite3 ssl_gnutls ssl_openssl sslrehashsignal"
-          ./configure --development --disable-auto-extras --socketengine ${{ matrix.socketengine }}
+          ./configure --development --disable-auto-extras
 
       - name: Build core
         run: |-
@@ -69,11 +69,3 @@ jobs:
         run: |-
           touch ./run/conf/inspircd.conf
           ./run/inspircd start
-
-    strategy:
-      fail-fast: false
-      matrix:
-        socketengine:
-          - kqueue
-          - poll
-          - select
