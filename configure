@@ -250,7 +250,10 @@ if interactive and not options.update:
         be saved and CMake will be invoked to create the build files.
         """
     )
-    input()
+    try:
+        input()
+    except (EOFError, KeyboardInterrupt):
+        pass  # Nothing to do.
 
     try:
         set_options = {k: v for k, v in vars(options).items() if v}

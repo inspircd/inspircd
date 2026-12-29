@@ -75,7 +75,12 @@ def prompt_boolean(default):
 
 # Prompts for the user to enter a string value.
 def prompt_string(default, style=BOLD):
-    answer = input(f"[{color(default, style)}] => ").strip()
+    answer = None
+    try:
+        answer = input(f"[{color(default, style)}] => ").strip()
+    except (EOFError, KeyboardInterrupt):
+        pass  # Fall back to the default.
+
     print()
     return answer if answer else default
 
