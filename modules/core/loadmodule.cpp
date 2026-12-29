@@ -43,7 +43,7 @@ CmdResult CommandLoadmodule::Handle(User* user, const Params& parameters)
 {
 	if (ServerInstance->Modules.Load(parameters[0]))
 	{
-		ServerInstance->SNO.WriteGlobalSno('a', "NEW MODULE: {} loaded {}", user->nick, parameters[0]);
+		ServerInstance->SNO.WriteGlobalSno('a', "NEW MODULE: {} loaded {}", user->GetDescription(), parameters[0]);
 		user->WriteNumeric(RPL_LOADEDMODULE, parameters[0], "Module successfully loaded.");
 		return CmdResult::SUCCESS;
 	}
@@ -85,7 +85,7 @@ CmdResult CommandUnloadmodule::Handle(User* user, const Params& parameters)
 
 	if (m && ServerInstance->Modules.Unload(m))
 	{
-		ServerInstance->SNO.WriteGlobalSno('a', "MODULE UNLOADED: {} unloaded {}", user->nick, parameters[0]);
+		ServerInstance->SNO.WriteGlobalSno('a', "MODULE UNLOADED: {} unloaded {}", user->GetDescription(), parameters[0]);
 		user->WriteNumeric(RPL_UNLOADEDMODULE, parameters[0], "Module successfully unloaded.");
 	}
 	else

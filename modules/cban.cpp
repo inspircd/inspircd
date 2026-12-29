@@ -117,7 +117,7 @@ public:
 
 			if (ServerInstance->XLines->DelLine(parameters[0], "CBAN", reason, user))
 			{
-				ServerInstance->SNO.WriteToSnoMask('x', "{} removed CBan on {}: {}", user->nick, parameters[0], reason);
+				ServerInstance->SNO.WriteToSnoMask('x', "{} removed CBan on {}: {}", user->GetDescription(), parameters[0], reason);
 			}
 			else
 			{
@@ -143,12 +143,12 @@ public:
 				if (!duration)
 				{
 					ServerInstance->SNO.WriteToSnoMask('x', "{} added a permanent CBan on {}: {}",
-						user->nick, parameters[0], r->reason);
+						user->GetDescription(), parameters[0], r->reason);
 				}
 				else
 				{
 					ServerInstance->SNO.WriteToSnoMask('x', "{} added a timed CBan on {}, expires in {} (on {}): {}",
-						user->nick, parameters[0], Duration::ToLongString(duration), Time::FromNow(duration), r->reason);
+						user->GetDescription(), parameters[0], Duration::ToLongString(duration), Time::FromNow(duration), r->reason);
 				}
 			}
 			else
@@ -209,7 +209,7 @@ public:
 			// Channel is banned.
 			user->WriteNumeric(ERR_BADCHANNEL, cname, FMT::format("Channel {} is CBANed: {}", cname, rl->reason));
 			ServerInstance->SNO.WriteGlobalSno('a', "{} tried to join {} which is CBANed ({})",
-				user->nick, cname, rl->reason);
+				user->GetDescription(), cname, rl->reason);
 			return MOD_RES_DENY;
 		}
 

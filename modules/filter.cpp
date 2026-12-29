@@ -261,7 +261,7 @@ CmdResult CommandFilter::Handle(User* user, const Params& parameters)
 		{
 			user->WriteNotice("*** Removed filter '" + parameters[0] + "': " + reason);
 			ServerInstance->SNO.WriteToSnoMask(user->IsLocal() ? 'f' : 'F', "{} removed filter '{}': {}",
-				user->nick, parameters[0], reason);
+				user->GetDescription(), parameters[0], reason);
 			return CmdResult::SUCCESS;
 		}
 		else
@@ -320,7 +320,7 @@ CmdResult CommandFilter::Handle(User* user, const Params& parameters)
 					flags, parameters[reasonindex]);
 
 				user->WriteNotice("*** Added filter " + message);
-				ServerInstance->SNO.WriteToSnoMask(user->IsLocal() ? 'f' : 'F', "{} added filter {}", user->nick, message);
+				ServerInstance->SNO.WriteToSnoMask(user->IsLocal() ? 'f' : 'F', "{} added filter {}", user->GetDescription(), message);
 
 				return CmdResult::SUCCESS;
 			}
@@ -424,19 +424,19 @@ ModResult ModuleFilter::OnUserPreMessage(User* user, MessageTarget& msgtarget, M
 		if (is_selfmsg && warnonselfmsg)
 		{
 			ServerInstance->SNO.WriteGlobalSno('f', "WARNING: {}'s self message matched {} ({})",
-				user->nick, f->freeform, f->reason);
+				user->GetDescription(), f->freeform, f->reason);
 			return MOD_RES_PASSTHRU;
 		}
 		else if (f->action == FA_WARN)
 		{
 			ServerInstance->SNO.WriteGlobalSno('f', "WARNING: {}'s message to {} matched {} ({})",
-				user->nick, msgtarget.GetName(), f->freeform, f->reason);
+				user->GetDescription(), msgtarget.GetName(), f->freeform, f->reason);
 			return MOD_RES_PASSTHRU;
 		}
 		else if (f->action == FA_BLOCK)
 		{
 			ServerInstance->SNO.WriteGlobalSno('f', "{} had their message to {} filtered as it matched {} ({})",
-				user->nick, msgtarget.GetName(), f->freeform, f->reason);
+				user->GetDescription(), msgtarget.GetName(), f->freeform, f->reason);
 			if (notifyuser)
 			{
 				if (msgtarget.type == MessageTarget::TYPE_CHANNEL)
@@ -462,14 +462,14 @@ ModResult ModuleFilter::OnUserPreMessage(User* user, MessageTarget& msgtarget, M
 		else if (f->action == FA_KILL)
 		{
 			ServerInstance->SNO.WriteGlobalSno('f', "{} was killed because their message to {} matched {} ({})",
-				user->nick, msgtarget.GetName(), f->freeform, f->reason);
+				user->GetDescription(), msgtarget.GetName(), f->freeform, f->reason);
 			ServerInstance->Users.QuitUser(user, "Filtered: " + f->reason);
 		}
 		else if (f->action == FA_SHUN && (ServerInstance->XLines->GetFactory("SHUN")))
 		{
 			auto* sh = new Shun(ServerInstance->Time(), f->duration, MODNAME "@" + ServerInstance->Config->ServerName, f->reason, user->GetAddress());
 			ServerInstance->SNO.WriteGlobalSno('f', "{} ({}) was shunned for {} (expires on {}) because their message to {} matched {} ({})",
-				user->nick, sh->Displayable(), Duration::ToLongString(f->duration),
+				user->GetDescription(), sh->Displayable(), Duration::ToLongString(f->duration),
 				Time::FromNow(f->duration),
 				msgtarget.GetName(), f->freeform, f->reason);
 			if (ServerInstance->XLines->AddLine(sh, nullptr))
@@ -483,7 +483,7 @@ ModResult ModuleFilter::OnUserPreMessage(User* user, MessageTarget& msgtarget, M
 		{
 			auto* gl = new GLine(ServerInstance->Time(), f->duration, MODNAME "@" + ServerInstance->Config->ServerName, f->reason, "*", user->GetAddress());
 			ServerInstance->SNO.WriteGlobalSno('f', "{} ({}) was G-lined for {} (expires on {}) because their message to {} matched {} ({})",
-				user->nick, gl->Displayable(), Duration::ToLongString(f->duration),
+				user->GetDescription(), gl->Displayable(), Duration::ToLongString(f->duration),
 				Time::FromNow(f->duration),
 				msgtarget.GetName(), f->freeform, f->reason);
 			if (ServerInstance->XLines->AddLine(gl, nullptr))
@@ -497,7 +497,7 @@ ModResult ModuleFilter::OnUserPreMessage(User* user, MessageTarget& msgtarget, M
 		{
 			auto* zl = new ZLine(ServerInstance->Time(), f->duration, MODNAME "@" + ServerInstance->Config->ServerName, f->reason, user->GetAddress());
 			ServerInstance->SNO.WriteGlobalSno('f', "{} ({}) was Z-lined for {} (expires on {}) because their message to {} matched {} ({})",
-				user->nick, zl->Displayable(), Duration::ToLongString(f->duration),
+				user->GetDescription(), zl->Displayable(), Duration::ToLongString(f->duration),
 				Time::FromNow(f->duration),
 				msgtarget.GetName(), f->freeform, f->reason);
 			if (ServerInstance->XLines->AddLine(zl, nullptr))
@@ -574,7 +574,7 @@ ModResult ModuleFilter::OnPreCommand(std::string& command, CommandBase::Params& 
 				/* Note: We G-line *@IP so that if their host doesn't resolve the G-line still applies. */
 				auto* gl = new GLine(ServerInstance->Time(), f->duration, MODNAME "@" + ServerInstance->Config->ServerName, f->reason, "*", user->GetAddress());
 				ServerInstance->SNO.WriteGlobalSno('f', "{} ({}) was G-lined for {} (expires on {}) because their {} message matched {} ({})",
-					user->nick, gl->Displayable(),
+					user->GetDescription(), gl->Displayable(),
 					Duration::ToLongString(f->duration),
 					Time::FromNow(f->duration),
 					command, f->freeform, f->reason);
@@ -590,7 +590,7 @@ ModResult ModuleFilter::OnPreCommand(std::string& command, CommandBase::Params& 
 			{
 				auto* zl = new ZLine(ServerInstance->Time(), f->duration, MODNAME "@" + ServerInstance->Config->ServerName, f->reason, user->GetAddress());
 				ServerInstance->SNO.WriteGlobalSno('f', "{} ({}) was Z-lined for {} (expires on {}) because their {} message matched {} ({})",
-					user->nick, zl->Displayable(),
+					user->GetDescription(), zl->Displayable(),
 					Duration::ToLongString(f->duration),
 					Time::FromNow(f->duration),
 					command, f->freeform, f->reason);
@@ -607,7 +607,7 @@ ModResult ModuleFilter::OnPreCommand(std::string& command, CommandBase::Params& 
 				/* Note: We shun *!*@IP so that if their host doesnt resolve the shun still applies. */
 				auto* sh = new Shun(ServerInstance->Time(), f->duration, MODNAME "@" + ServerInstance->Config->ServerName, f->reason, user->GetAddress());
 				ServerInstance->SNO.WriteGlobalSno('f', "{} ({}) was shunned for {} (expires on {}) because their {} message matched {} ({})",
-					user->nick, sh->Displayable(),
+					user->GetDescription(), sh->Displayable(),
 					Duration::ToLongString(f->duration),
 					Time::FromNow(f->duration),
 					command, f->freeform, f->reason);

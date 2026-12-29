@@ -87,12 +87,12 @@ CmdResult CommandEline::Handle(User* user, const Params& parameters)
 			if (!duration)
 			{
 				ServerInstance->SNO.WriteToSnoMask('x', "{} added a permanent {}E-line on {}: {}",
-					user->nick, el->local ? "local " : "", target, el->reason);
+					user->GetDescription(), el->local ? "local " : "", target, el->reason);
 			}
 			else
 			{
 				ServerInstance->SNO.WriteToSnoMask('x', "{} added a timed {}E-line on {}, expires in {} (on {}): {}",
-					user->nick, el->local ? "local " : "", target, Duration::ToLongString(duration),
+					user->GetDescription(), el->local ? "local " : "", target, Duration::ToLongString(duration),
 					Time::FromNow(duration), el->reason);
 			}
 		}
@@ -108,7 +108,7 @@ CmdResult CommandEline::Handle(User* user, const Params& parameters)
 
 		if (ServerInstance->XLines->DelLine(target, "E", reason, user))
 		{
-			ServerInstance->SNO.WriteToSnoMask('x', "{} removed E-line on {}: {}", user->nick, target, reason);
+			ServerInstance->SNO.WriteToSnoMask('x', "{} removed E-line on {}: {}", user->GetDescription(), target, reason);
 		}
 		else
 		{

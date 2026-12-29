@@ -113,7 +113,7 @@ public:
 			return CmdResult::FAILURE;
 		}
 
-		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to make {} join {}", user->nick,
+		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to make {} join {}", user->GetDescription(),
 			user->oper->GetName(), this->service_name, target->nick, memb->chan->name);
 
 		return CmdResult::SUCCESS;
@@ -176,7 +176,7 @@ public:
 		const std::string reason(parameters.size() > 2 ? parameters.back() : target->nick, 0, ServerInstance->Config->Limits.MaxKick);
 		chan->KickUser(user, target, data.sign ? FMT::format("{} ({})", reason, user->nick) : reason);
 
-		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to kick {} from {} ({})", user->nick,
+		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to kick {} from {} ({})", user->GetDescription(),
 			user->oper->GetName(), this->service_name, target->nick, chan->name, reason);
 
 		return CmdResult::SUCCESS;
@@ -254,10 +254,10 @@ public:
 		return CmdResult::SUCCESS;
 	}
 
-	void LogUsage(const User* user, const std::string& target, const std::string& modes)
+	void LogUsage(User* user, const std::string& target, const std::string& modes)
 	{
 		this->logged = true;
-		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to change the modes of {} to {}", user->nick,
+		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to change the modes of {} to {}", user->GetDescription(),
 			user->oper->GetName(), this->service_name, target, modes);
 	}
 };
@@ -325,7 +325,7 @@ public:
 			return CmdResult::FAILURE;
 		}
 
-		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to change the nick of {} to {}", user->nick,
+		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to change the nick of {} to {}", user->GetDescription(),
 			user->oper->GetName(), this->service_name, targetnick, targetnewnick);
 
 		return CmdResult::SUCCESS;
@@ -391,7 +391,7 @@ public:
 			return CmdResult::FAILURE;
 		}
 
-		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to part {} from {} ({})", user->nick,
+		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to part {} from {} ({})", user->GetDescription(),
 			user->oper->GetName(), this->service_name, target->nick, chan->name, reason);
 
 		return CmdResult::FAILURE;
@@ -441,7 +441,7 @@ public:
 		const auto& reason = parameters.size() > 2 ? parameters.back() : "";
 		ServerInstance->Users.QuitUser(target, data.sign ? FMT::format("{}{}({})", reason, reason.empty() ? "" : " ", user->nick) : reason);
 
-		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to quit {} ({})", user->nick,
+		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to quit {} ({})", user->GetDescription(),
 			user->oper->GetName(), this->service_name, target->nick, reason);
 
 		return CmdResult::FAILURE;
@@ -485,7 +485,7 @@ public:
 
 		target->SetTopic(user, topic, ServerInstance->Time(), nullptr);
 
-		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to change the topic of {} ({})", user->nick,
+		ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to change the topic of {} ({})", user->GetDescription(),
 			user->oper->GetName(), this->service_name, target->name, topic);
 
 		return CmdResult::SUCCESS;

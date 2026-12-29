@@ -187,12 +187,12 @@ public:
 					if (!duration)
 					{
 						ServerInstance->SNO.WriteToSnoMask('x', "{} added a permanent R-line on {}: {}",
-								user->nick, parameters[0], r->reason);
+								user->GetDescription(), parameters[0], r->reason);
 					}
 					else
 					{
 						ServerInstance->SNO.WriteToSnoMask('x', "{} added a timed R-line on {}, expires in {} (on {}): {}",
-							user->nick, parameters[0], Duration::ToLongString(duration), Time::FromNow(duration), r->reason);
+							user->GetDescription(), parameters[0], Duration::ToLongString(duration), Time::FromNow(duration), r->reason);
 					}
 
 					ServerInstance->XLines->ApplyLines();
@@ -211,7 +211,7 @@ public:
 
 			if (ServerInstance->XLines->DelLine(parameters[0], "R", reason, user))
 			{
-				ServerInstance->SNO.WriteToSnoMask('x', "{} removed R-line on {}: {}", user->nick, parameters[0], reason);
+				ServerInstance->SNO.WriteToSnoMask('x', "{} removed R-line on {}: {}", user->GetDescription(), parameters[0], reason);
 			}
 			else
 			{

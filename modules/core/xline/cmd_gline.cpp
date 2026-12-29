@@ -94,12 +94,12 @@ CmdResult CommandGline::Handle(User* user, const Params& parameters)
 			if (!duration)
 			{
 				ServerInstance->SNO.WriteToSnoMask('x', "{} added a permanent {}G-line on {}: {}",
-					user->nick, gl->local ? "local " : "", target, gl->reason);
+					user->GetDescription(), gl->local ? "local " : "", target, gl->reason);
 			}
 			else
 			{
 				ServerInstance->SNO.WriteToSnoMask('x', "{} added a timed {}G-line on {}, expires in {} (on {}): {}",
-					user->nick, gl->local ? "local " : "", target, Duration::ToLongString(duration),
+					user->GetDescription(), gl->local ? "local " : "", target, Duration::ToLongString(duration),
 					Time::FromNow(duration), gl->reason);
 			}
 
@@ -118,7 +118,7 @@ CmdResult CommandGline::Handle(User* user, const Params& parameters)
 
 		if (ServerInstance->XLines->DelLine(target, "G", reason, user))
 		{
-			ServerInstance->SNO.WriteToSnoMask('x', "{} removed G-line on {}: {}", user->nick, target, reason);
+			ServerInstance->SNO.WriteToSnoMask('x', "{} removed G-line on {}: {}", user->GetDescription(), target, reason);
 		}
 		else
 		{

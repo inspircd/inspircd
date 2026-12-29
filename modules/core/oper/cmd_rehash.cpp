@@ -78,7 +78,7 @@ CmdResult CommandRehash::Handle(User* user, const Params& parameters)
 	{
 		const std::string configfile = std::filesystem::path(ServerInstance->ConfigFileName).filename().string();
 		user->WriteRemoteNumeric(RPL_REHASHING, configfile, "Rehashing " + ServerInstance->Config->ServerName);
-		ServerInstance->SNO.WriteGlobalSno('r', "{} is rehashing {} on {}", user->nick,
+		ServerInstance->SNO.WriteGlobalSno('r', "{} is rehashing {} on {}", user->GetDescription(),
 			configfile, ServerInstance->Config->ServerName);
 
 		/* Don't do anything with the logs here -- logs are restarted

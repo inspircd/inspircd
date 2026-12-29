@@ -94,12 +94,12 @@ CmdResult CommandZline::Handle(User* user, const Params& parameters)
 			if (!duration)
 			{
 				ServerInstance->SNO.WriteToSnoMask('x', "{} added a permanent {}Z-line on {}: {}",
-					user->nick, local ? "local " : "", ipaddr, zl->reason);
+					user->GetDescription(), local ? "local " : "", ipaddr, zl->reason);
 			}
 			else
 			{
 				ServerInstance->SNO.WriteToSnoMask('x', "{} added a timed {}Z-line on {}, expires in {} (on {}): {}",
-					user->nick, local ? "local " : "", ipaddr, Duration::ToLongString(duration),
+					user->GetDescription(), local ? "local " : "", ipaddr, Duration::ToLongString(duration),
 					Time::FromNow(duration), zl->reason);
 			}
 			ServerInstance->XLines->ApplyLines();
@@ -116,7 +116,7 @@ CmdResult CommandZline::Handle(User* user, const Params& parameters)
 
 		if (ServerInstance->XLines->DelLine(target, "Z", reason, user))
 		{
-			ServerInstance->SNO.WriteToSnoMask('x', "{} removed Z-line on {}: {}", user->nick, target, reason);
+			ServerInstance->SNO.WriteToSnoMask('x', "{} removed Z-line on {}: {}", user->GetDescription(), target, reason);
 		}
 		else
 		{

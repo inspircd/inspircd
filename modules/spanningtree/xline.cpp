@@ -34,11 +34,9 @@
 CmdResult CommandAddLine::Handle(User* usr, Params& params)
 {
 	XLineFactory* xlf = ServerInstance->XLines->GetFactory(params[0]);
-	const std::string& setter = usr->nick;
-
 	if (!xlf)
 	{
-		ServerInstance->SNO.WriteToSnoMask('x', "{} sent me an unknown ADDLINE type ({}).", setter, params[0]);
+		ServerInstance->SNO.WriteToSnoMask('x', "{} sent me an unknown ADDLINE type ({}).", usr->GetDescription(), params[0]);
 		return CmdResult::FAILURE;
 	}
 
@@ -49,7 +47,7 @@ CmdResult CommandAddLine::Handle(User* usr, Params& params)
 	}
 	catch (const ModuleException& e)
 	{
-		ServerInstance->SNO.WriteToSnoMask('x', "Unable to ADDLINE type {} from {}: {}", params[0], setter, e.GetReason());
+		ServerInstance->SNO.WriteToSnoMask('x', "Unable to ADDLINE type {} from {}: {}", params[0], usr->GetDescription(), e.GetReason());
 		return CmdResult::FAILURE;
 	}
 	xl->SetCreateTime(ServerCommand::ExtractTS(params[3]));
@@ -58,14 +56,14 @@ CmdResult CommandAddLine::Handle(User* usr, Params& params)
 		if (xl->duration)
 		{
 			ServerInstance->SNO.WriteToSnoMask('X', "{} added a timed {}{} on {}, expires in {} (on {}): {}",
-				setter, params[0], params[0].length() <= 2 ? "-line" : "",
+				usr->GetDescription(), params[0], params[0].length() <= 2 ? "-line" : "",
 				params[1], Duration::ToLongString(xl->duration),
 				Time::ToString(xl->expiry), params[5]);
 		}
 		else
 		{
 			ServerInstance->SNO.WriteToSnoMask('X', "{} added a permanent {}{} on {}: {}",
-				setter, params[0], params[0].length() <= 2 ? "-line" : "",
+				usr->GetDescription(), params[0], params[0].length() <= 2 ? "-line" : "",
 				params[1], params[5]);
 		}
 
@@ -97,13 +95,12 @@ CommandAddLine::Builder::Builder(XLine* xline, User* user)
 
 CmdResult CommandDelLine::Handle(User* user, Params& params)
 {
-	const std::string& setter = user->nick;
 	std::string reason;
 
 	// XLineManager::DelLine() returns true if the xline existed, false if it didn't
 	if (ServerInstance->XLines->DelLine(params[1], params[0], reason, user))
 	{
-		ServerInstance->SNO.WriteToSnoMask('X', "{} removed {}{} on {}: {}", setter,
+		ServerInstance->SNO.WriteToSnoMask('X', "{} removed {}{} on {}: {}", user->GetDescription(),
 			params[0], params[0].length() <= 2 ? "-line" : "", params[1], reason);
 		return CmdResult::SUCCESS;
 	}

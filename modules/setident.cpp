@@ -88,8 +88,8 @@ public:
 		target->ChangeDisplayedUser(newuser);
 		if (!user->server->IsService())
 		{
-			ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to change the username of {} to \"{}\x0F\"",
-				user->GetRealMask(), user->GetAddress(), this->service_name, target->nick, newuser);
+			ServerInstance->SNO.WriteGlobalSno('a', "{} used {} to change the username of {} to \"{}\x0F\"",
+				user->GetDescription(), this->service_name, target->nick, newuser);
 		}
 		return CmdResult::SUCCESS;
 	}

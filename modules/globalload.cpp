@@ -45,7 +45,7 @@ public:
 		{
 			if (ServerInstance->Modules.Load(parameters[0]))
 			{
-				ServerInstance->SNO.WriteToSnoMask('a', "NEW MODULE '{}' GLOBALLY LOADED BY '{}'", parameters[0], user->nick);
+				ServerInstance->SNO.WriteToSnoMask('a', "NEW MODULE '{}' GLOBALLY LOADED BY '{}'", parameters[0], user->GetDescription());
 				user->WriteRemoteNumeric(RPL_LOADEDMODULE, parameters[0], "Module successfully loaded.");
 			}
 			else
@@ -54,7 +54,7 @@ public:
 			}
 		}
 		else
-			ServerInstance->SNO.WriteToSnoMask('a', "MODULE '{}' GLOBAL LOAD BY '{}' (not loaded here)", parameters[0], user->nick);
+			ServerInstance->SNO.WriteToSnoMask('a', "MODULE '{}' GLOBAL LOAD BY '{}' (not loaded here)", parameters[0], user->GetDescription());
 
 		return CmdResult::SUCCESS;
 	}
@@ -93,7 +93,7 @@ public:
 			{
 				if (ServerInstance->Modules.Unload(m))
 				{
-					ServerInstance->SNO.WriteToSnoMask('a', "MODULE '{}' GLOBALLY UNLOADED BY '{}'", parameters[0], user->nick);
+					ServerInstance->SNO.WriteToSnoMask('a', "MODULE '{}' GLOBALLY UNLOADED BY '{}'", parameters[0], user->GetDescription());
 					user->WriteRemoteNumeric(RPL_UNLOADEDMODULE, parameters[0], "Module successfully unloaded.");
 				}
 				else
@@ -105,7 +105,7 @@ public:
 				user->WriteRemoteNumeric(ERR_CANTUNLOADMODULE, parameters[0], "No such module");
 		}
 		else
-			ServerInstance->SNO.WriteToSnoMask('a', "MODULE '{}' GLOBAL UNLOAD BY '{}' (not unloaded here)", parameters[0], user->nick);
+			ServerInstance->SNO.WriteToSnoMask('a', "MODULE '{}' GLOBAL UNLOAD BY '{}' (not unloaded here)", parameters[0], user->GetDescription());
 
 		return CmdResult::SUCCESS;
 	}
@@ -136,7 +136,7 @@ public:
 			const auto m = ServerInstance->Modules.Find(parameters[0]);
 			if (m)
 			{
-				ServerInstance->SNO.WriteToSnoMask('a', "MODULE '{}' GLOBALLY RELOADED BY '{}'", parameters[0], user->nick);
+				ServerInstance->SNO.WriteToSnoMask('a', "MODULE '{}' GLOBALLY RELOADED BY '{}'", parameters[0], user->GetDescription());
 				ServerInstance->Parser.CallHandler("RELOADMODULE", parameters, user);
 			}
 			else
@@ -146,7 +146,7 @@ public:
 			}
 		}
 		else
-			ServerInstance->SNO.WriteToSnoMask('a', "MODULE '{}' GLOBAL RELOAD BY '{}' (not reloaded here)", parameters[0], user->nick);
+			ServerInstance->SNO.WriteToSnoMask('a', "MODULE '{}' GLOBAL RELOAD BY '{}' (not reloaded here)", parameters[0], user->GetDescription());
 
 		return CmdResult::SUCCESS;
 	}

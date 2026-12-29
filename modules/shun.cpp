@@ -91,11 +91,11 @@ public:
 
 			if (ServerInstance->XLines->DelLine(parameters[0], "SHUN", reason, user))
 			{
-				ServerInstance->SNO.WriteToSnoMask('x', "{} removed SHUN on {}: {}", user->nick, parameters[0], reason);
+				ServerInstance->SNO.WriteToSnoMask('x', "{} removed SHUN on {}: {}", user->GetDescription(), parameters[0], reason);
 			}
 			else if (ServerInstance->XLines->DelLine(target, "SHUN", reason, user))
 			{
-				ServerInstance->SNO.WriteToSnoMask('x', "{} removed SHUN on {}: {}", user->nick, target, reason);
+				ServerInstance->SNO.WriteToSnoMask('x', "{} removed SHUN on {}: {}", user->GetDescription(), target, reason);
 			}
 			else
 			{
@@ -131,12 +131,12 @@ public:
 				if (!duration)
 				{
 					ServerInstance->SNO.WriteToSnoMask('x', "{} added permanent SHUN for {}: {}",
-						user->nick, target, expr);
+						user->GetDescription(), target, expr);
 				}
 				else
 				{
 					ServerInstance->SNO.WriteToSnoMask('x', "{} added a timed SHUN on {}, expires in {} (on {}): {}",
-						user->nick, target, Duration::ToLongString(duration),
+						user->GetDescription(), target, Duration::ToLongString(duration),
 						Time::FromNow(duration), expr);
 				}
 			}

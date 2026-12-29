@@ -92,8 +92,8 @@ public:
 		target->ChangeDisplayedHost(newhost);
 		if (!user->server->IsService())
 		{
-			ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to change the hostname of {} to \"{}\x0F\"",
-				user->GetRealMask(), user->GetAddress(), this->service_name, target->nick, newhost);
+			ServerInstance->SNO.WriteGlobalSno('a', "{} used {} to change the hostname of {} to \"{}\x0F\"",
+				user->GetDescription(), this->service_name, target->nick, newhost);
 		}
 		return CmdResult::SUCCESS;
 	}

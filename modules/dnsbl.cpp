@@ -402,8 +402,8 @@ public:
 		if (is_miss)
 			return;
 
-		ServerInstance->SNO.WriteGlobalSno('d', "An error occurred whilst checking whether {} ({}) is on the '{}' DNSBL: {}",
-			them->GetRealMask(), them->GetAddress(), config->name, data.dns->GetErrorStr(q->error));
+		ServerInstance->SNO.WriteGlobalSno('d', "An error occurred whilst checking whether {} is on the '{}' DNSBL: {}",
+			them->GetDescription(), config->name, data.dns->GetErrorStr(q->error));
 	}
 };
 
@@ -457,8 +457,8 @@ public:
 			FMT::format("Rechecking {} against {} DNSBLs.", ltarget->nick, data.dnsbls.size()));
 
 		const bool has_reason = parameters.size() > 1;
-		ServerInstance->SNO.WriteGlobalSno('d', "{} is rechecking whether {} ({}) is in a DNSBL{}{}", user->nick,
-			ltarget->nick, ltarget->GetAddress(),  has_reason ? ": " : "", has_reason ? parameters[1] : ".");
+		ServerInstance->SNO.WriteGlobalSno('d', "{} is rechecking whether {} is in a DNSBL{}{}", user->nick,
+			ltarget->GetDescription(),  has_reason ? ": " : "", has_reason ? parameters[1] : ".");
 
 		data.Lookup(ltarget);
 		return CmdResult::SUCCESS;

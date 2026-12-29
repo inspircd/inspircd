@@ -92,8 +92,8 @@ public:
 
 		if (!user->server->IsService())
 		{
-			ServerInstance->SNO.WriteGlobalSno('a', "{} ({}) used {} to change the idle time of {} to {}",
-				user->GetRealMask(), user->GetAddress(), this->service_name, target->nick, Duration::ToLongString(idle));
+			ServerInstance->SNO.WriteGlobalSno('a', "{} used {} to change the idle time of {} to {}",
+				user->GetDescription(), this->service_name, target->nick, Duration::ToLongString(idle));
 		}
 		IRCv3::WriteReply(Reply::NOTE, user, stdrplcap, this, "IDLE_TIME_SET", idle, "Idle time set.");
 		return CmdResult::SUCCESS;

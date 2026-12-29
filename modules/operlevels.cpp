@@ -49,7 +49,7 @@ public:
 				if (source->IsLocal())
 				{
 					ServerInstance->SNO.WriteGlobalSno('a', "Oper {} (level {}) attempted to /KILL a higher level oper: {} (level {}), reason: {}",
-						source->nick, source_level, dest->nick, dest_level, reason);
+						source->GetDescription(), source_level, dest->nick, dest_level, reason);
 				}
 				dest->WriteNotice("*** Oper " + source->nick + " attempted to /KILL you!");
 				source->WriteNumeric(Numerics::NoPrivileges("oper {} is a higher level than you", dest->nick));

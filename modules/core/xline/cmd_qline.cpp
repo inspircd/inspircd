@@ -76,12 +76,12 @@ CmdResult CommandQline::Handle(User* user, const Params& parameters)
 			if (!duration)
 			{
 				ServerInstance->SNO.WriteToSnoMask('x', "{} added a permanent {}Q-line on {}: {}",
-					user->nick, ql->local ? "local " : "", parameters[0], ql->reason);
+					user->GetDescription(), ql->local ? "local " : "", parameters[0], ql->reason);
 			}
 			else
 			{
 				ServerInstance->SNO.WriteToSnoMask('x', "{} added a timed {}Q-line on {}, expires in {} (on {}): {}",
-					user->nick, ql->local ? "local " : "", parameters[0], Duration::ToLongString(duration),
+					user->GetDescription(), ql->local ? "local " : "", parameters[0], Duration::ToLongString(duration),
 					Time::FromNow(duration), ql->reason);
 			}
 			ServerInstance->XLines->ApplyLines();
@@ -98,7 +98,7 @@ CmdResult CommandQline::Handle(User* user, const Params& parameters)
 
 		if (ServerInstance->XLines->DelLine(parameters[0], "Q", reason, user))
 		{
-			ServerInstance->SNO.WriteToSnoMask('x', "{} removed Q-line on {}: {}", user->nick, parameters[0], reason);
+			ServerInstance->SNO.WriteToSnoMask('x', "{} removed Q-line on {}: {}", user->GetDescription(), parameters[0], reason);
 		}
 		else
 		{

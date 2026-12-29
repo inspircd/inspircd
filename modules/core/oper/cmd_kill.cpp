@@ -116,9 +116,9 @@ CmdResult CommandKill::Handle(User* user, const Params& parameters)
 	if ((!hideservicekills) || (!user->server->IsService()))
 	{
 		if (user->IsLocal() && target->IsLocal())
-			ServerInstance->SNO.WriteGlobalSno('k', "Local kill by {}: {} ({})", user->nick, target->GetRealMask(), parameters[1]);
+			ServerInstance->SNO.WriteGlobalSno('k', "Local kill by {}: {} ({})", user->GetDescription(), target->GetRealMask(), parameters[1]);
 		else
-			ServerInstance->SNO.WriteToSnoMask('K', "Remote kill by {}: {} ({})", user->nick, target->GetRealMask(), parameters[1]);
+			ServerInstance->SNO.WriteToSnoMask('K', "Remote kill by {}: {} ({})", user->GetDescription(), target->GetRealMask(), parameters[1]);
 	}
 
 	if (target->IsLocal())

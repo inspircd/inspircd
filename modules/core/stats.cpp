@@ -113,7 +113,7 @@ void CommandStats::DoStats(Stats::Context& stats)
 	if (!isPublic && !isRemoteOper && !isLocalOperWithPrivs)
 	{
 		const auto* what = user->IsLocal() ? "Stats" : "Remote stats";
-		ServerInstance->SNO.WriteToSnoMask('t', "{} '{}' denied for {} ({})", what, statschar, user->nick, user->GetRealUserHost());
+		ServerInstance->SNO.WriteToSnoMask('t', "{} '{}' denied for {}", what, statschar, user->GetDescription());
 		stats.AddRow(481, (std::string("Permission Denied - STATS ") + statschar + " requires the servers/auspex priv."));
 		return;
 	}
@@ -122,7 +122,7 @@ void CommandStats::DoStats(Stats::Context& stats)
 	if (res == MOD_RES_DENY)
 	{
 		const auto* what = user->IsLocal() ? "Stats" : "Remote stats";
-		ServerInstance->SNO.WriteToSnoMask('t', "{} '{}' requested by {} ({})", what, statschar, user->nick, user->GetRealUserHost());
+		ServerInstance->SNO.WriteToSnoMask('t', "{} '{}' requested by {}", what, statschar, user->GetDescription());
 		stats.AddRow(219, statschar, "End of /STATS report");
 		return;
 	}
