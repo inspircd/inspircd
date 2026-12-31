@@ -1,2 +1,2 @@
 #!/bin/sh
-echo "InspIRCd-4.12.1"
+echo "InspIRCd-4.13.0"
