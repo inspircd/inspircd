@@ -28,7 +28,7 @@ This directory contains vendored dependencies that are shipped with InspIRCd to 
 
 **License** &mdash; MIT License
 
-**Version** &mdash; v9.4.3
+**Version** &mdash; v9.5.0
 
 **Website** &mdash; [https://github.com/nodejs/llhttp](https://github.com/nodejs/llhttp)
 
@@ -88,6 +88,6 @@ This directory contains vendored dependencies that are shipped with InspIRCd to 
 
 **License** &mdash; MIT License
 
-**Version** &mdash; 0.12.0
+**Version** &mdash; 0.13.0
 
 **Website** &mdash; [https://github.com/ibireme/yyjson](https://github.com/ibireme/yyjson)
