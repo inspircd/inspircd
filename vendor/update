@@ -39,12 +39,12 @@ use constant {
 };
 
 sub execute(@) {
-	say "${\CC_RED}\$${\CC_RESET} @_";
+	say "${\CC_BOLD}\$${\CC_RESET} @_";
 	return system @_;
 }
 
 sub print_error {
-	print STDERR "${\CC_BOLD}Error:${\CC_RESET} ";
+	print STDERR "${\CC_RED}Error:${\CC_RESET} ";
 	for my $line (@_) {
 		say STDERR $line;
 	}
