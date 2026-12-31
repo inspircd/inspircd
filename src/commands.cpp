@@ -256,8 +256,7 @@ void CommandParser::ProcessCommand(LocalUser* user, std::string& command, Comman
 
 			ServerInstance->Stats.Unknown++;
 			FOREACH_MOD(OnCommandBlocked, (command, command_p, user));
-
-			break;
+			return;
 		}
 	}
 

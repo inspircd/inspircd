@@ -366,7 +366,7 @@ namespace OpenSSL
 				}
 			}
 
-			std::string grouplist = "X25519MLKEM768:X25519:prime256v1";
+			std::string grouplist = "SecP384r1MLKEM1024:X25519MLKEM768:secp384r1";
 			auto strictgroups = tag->readString("groups", grouplist);
 			if (!grouplist.empty())
 			{

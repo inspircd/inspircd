@@ -1,4 +1,4 @@
-# Last updated: 2026-08-25
+# Last updated: 2026-12-29
 #
 # Modules we can't legally ship: geo_maxmind, ssl_openssl
 # Modules which don't apply to Windows: log_syslog, rehashsignal
@@ -8,12 +8,12 @@
 argon2/20190702
 ## libmaxminddb/1.12.2
 libmysqlclient/8.1.0
-libpq/17.7
+libpq/17.11
 libpsl/0.21.5
-## openssl/3.6.3 # Blocked from upgrading to OpenSSL 4 by libmysqlclient.
-pcre2/10.47
+## openssl/3.6.5 # Blocked from upgrading to OpenSSL 4 by libmysqlclient.
+pcre2/10.50
 re2/20251105
-sqlite3/3.53.4
+sqlite3/3.55.0
 tre/cci.20230717
 
 [options]
